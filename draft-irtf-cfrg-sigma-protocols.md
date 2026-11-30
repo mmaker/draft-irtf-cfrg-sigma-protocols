@@ -163,10 +163,10 @@ informative:
     date: 1997
     author:
       - fullname: "Ronald Cramer"
-  Brands00:
-    title: "Rethinking Public Key Infrastructures and Digital Certificates: Building in Privacy"
-    target: https://www.credentica.com/mit/Chapter3.pdf
-    date: 2000
+  Brands93:
+    title: "An Efficient Off-line Electronic Cash System Based on the Representation Problem"
+    target: https://ir.cwi.nl/pub/5303/
+    date: 1993
     author:
       - fullname: "Stefan Brands"
   Maurer09:
@@ -299,7 +299,7 @@ informative:
 
 --- abstract
 
-This document describes Sigma Protocols for proving knowledge of preimages of linear maps in prime-order elliptic curve groups. These are sometimes also called _Maurer Proofs_, or _proofs of knowledge of a preimage of a group homomorphism_.
+This document describes Sigma Protocols for proving knowledge of preimages of linear maps in prime-order elliptic curve groups.
 
 Examples include zero-knowledge proofs for discrete logarithm relations, ElGamal encryptions, Pedersen commitments, and range proofs.
 
@@ -309,7 +309,9 @@ Examples include zero-knowledge proofs for discrete logarithm relations, ElGamal
 
 Zero-knowledge proofs of knowledge allow a prover to convince a verifier that a statement is true, without revealing anything other than what is already revealed by the statement itself.
 
-Sigma Protocols are an essential component of a number of cryptographic constructions, such as anonymous credentials {{BBS}}, verifiable random functions {{?RFC9381}}, anonymous tokens {{?RFC9497}}, blind signatures {{BBSBlind}}, and proofs of knowledge of the opening of a Pedersen commitment {{Pedersen91}}. This document specifies a single Sigma Protocol for proving knowledge of a preimage of a linear map over a prime-order group {{Brands00}}, {{Cramer97}}, {{Maurer09}}. A *linear relation* is a system of equations among group elements that is linear in the secret scalars; affine relations with constant terms (e.g. verifiable encryption) and quadratic equations (e.g. range proofs) can also be expressed as the preimage of a linear map ({{linear-map}}).
+Sigma Protocols are an essential component of a number of cryptographic constructions, such as anonymous credentials {{BBS}}, verifiable random functions {{?RFC9381}}, anonymous tokens {{?RFC9497}}, blind signatures {{BBSBlind}}, and proofs of knowledge of the opening of a Pedersen commitment {{Pedersen91}}. This document specifies a single Sigma Protocol for proving knowledge of a preimage of a linear map over a prime-order group. A *linear relation* is a system of equations among group elements that is linear in the secret scalars; affine relations with constant terms (e.g. verifiable encryption) and quadratic equations (e.g. range proofs) can also be expressed as the preimage of a linear map ({{linear-map}}).
+
+Brands showed how to prove linear relations among committed values using three-move representation proofs {{Brands93}}. Cramer formalized the broader class under the name Sigma Protocols {{Cramer97}}. Maurer gave a unified treatment of preimage proofs for group homomorphisms {{Maurer09}}.
 
 A Sigma Protocol is an interactive proof with the following three-message flow:
 
@@ -644,7 +646,7 @@ The same relation expressed in two different ways (for example, swapping two row
 
 # The Sigma Protocol {#sigma-protocol-group}
 
-This section specifies the proof of knowledge for the preimage of a linear map ({{linear-relations}}). These proofs are sometimes also called _Maurer proofs_ {{Maurer09}} {{Cramer97}}.
+This section specifies the proof of knowledge for the preimage of a linear map ({{linear-relations}}).
 
 ## Interface {#core-interface}
 
@@ -963,9 +965,9 @@ A Sigma Protocol run interactively provides the guarantees of {{interactive-secu
 
 ## Interactive security properties {#interactive-security-properties}
 
-The interactive Sigma Protocol of {{sigma-protocol-group}} has special soundness {{Cramer97}} {{Maurer09}}: two accepting transcripts with the same commitment and distinct challenges yield a witness, so a prover that convinces the verifier must know a witness satisfying the proof statement. Knowledge of a witness is meaningful only when the relation is computationally hard: if witnesses are easy to find, the proof conveys nothing.
+The interactive Sigma Protocol of {{sigma-protocol-group}} has special soundness: two accepting transcripts with the same commitment and distinct challenges yield a witness, so a prover that convinces the verifier must know a witness satisfying the proof statement. Knowledge of a witness is meaningful only when the relation is computationally hard: if witnesses are easy to find, the proof conveys nothing.
 
-The interactive Sigma Protocol of {{sigma-protocol-group}} is honest-verifier zero knowledge: the prover messages do not reveal any information beyond what can be directly inferred from the statement itself, so an honest verifier gains no knowledge about the witness {{Cramer97}}.
+The interactive Sigma Protocol of {{sigma-protocol-group}} is honest-verifier zero knowledge: the prover messages do not reveal any information beyond what can be directly inferred from the statement itself, so an honest verifier gains no knowledge about the witness.
 
 Because interactive Sigma Protocols do not have transferable message authenticity, a third party (neither the prover nor the verifier) cannot be convinced that the prover made the proof. The interaction is thus not transferable as evidence to a third party {{JakobssonSI96}} {{Pass03}}.
 
