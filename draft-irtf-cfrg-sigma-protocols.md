@@ -661,7 +661,7 @@ These are the *interactive* protocol's building blocks. Implementations **MAY** 
 
 Both are specified concretely for the linear-map Sigma Protocol in {{simulator}}. The simulator is useful for proof composition (e.g. OR-composition {{CramerDS94}}) and for compact serialization {{narg-string-compact}}.
 
-This interface allows for composition, and **SHOULD NOT** be exposed directly to consumers of the non-interactive argument. In particular, `ProverResponse` **MUST NOT** be invoked with a `challenge` that was not either sent by an honest interactive verifier or derived from the instance and commitment via the Fiat-Shamir transformation ({{non-interactive}}). Supplying an invalid challenge or an arbitrary prover state will compromise soundness and zero-knowledge.
+This interface allows for composition, and **SHOULD NOT** be exposed directly to consumers of the non-interactive argument. Supplying an invalid challenge or an arbitrary prover state will compromise soundness and zero-knowledge.
 
 ## Prover
 
