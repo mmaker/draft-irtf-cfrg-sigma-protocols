@@ -5,8 +5,8 @@
 Crypto Forum                                                     M. Orrù
 Internet-Draft                                                      CNRS
 Intended status: Informational                                    C. Yun
-Expires: 3 June 2027                                         Apple, Inc.
-                                                        30 November 2026
+Expires: 16 June 2027                                        Apple, Inc.
+                                                        13 December 2026
 
 
                    Sigma Proofs for Linear Relations
@@ -56,7 +56,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 3 June 2027.
+   This Internet-Draft will expire on 16 June 2027.
 
 Copyright Notice
 
@@ -703,12 +703,9 @@ Table of Contents
    composition [CramerDS94]) and for compact serialization Section 5.5.
 
    This interface allows for composition, and *SHOULD NOT* be exposed
-   directly to consumers of the non-interactive argument.  In
-   particular, ProverResponse *MUST NOT* be invoked with a challenge
-   that was not either sent by an honest interactive verifier or derived
-   from the instance and commitment via the Fiat-Shamir transformation
-   (Section 5).  Supplying an invalid challenge or an arbitrary prover
-   state will compromise soundness and zero-knowledge.
+   directly to consumers of the non-interactive argument.  Supplying an
+   invalid challenge or an arbitrary prover state will compromise
+   soundness and zero-knowledge.
 
 4.2.  Prover
 
@@ -1495,9 +1492,9 @@ Informative References
 
    [BBSBlind] Kalos, V. and G. M. Bernstein, "Blind BBS Signatures",
               Work in Progress, Internet-Draft, draft-irtf-cfrg-bbs-
-              blind-signatures-05, 30 October 2026,
+              blind-signatures-06, 11 December 2026,
               <https://datatracker.ietf.org/doc/html/draft-irtf-cfrg-
-              bbs-blind-signatures-05>.
+              bbs-blind-signatures-06>.
 
    [BDFLSZ11] Boneh, D., Dagdelen, Ö., Fischlin, M., Lehmann, A.,
               Schaffner, C., and M. Zhandry, "Random Oracles in a
