@@ -163,12 +163,40 @@ informative:
     date: 1997
     author:
       - fullname: "Ronald Cramer"
+  Brands93:
+    title: "An Efficient Off-line Electronic Cash System Based on the Representation Problem"
+    target: https://ir.cwi.nl/pub/5303/
+    date: 1993
+    author:
+      - fullname: "Stefan Brands"
+  Brands97:
+    title: "Rapid Demonstration of Linear Relations Connected by Boolean Operators"
+    target: https://doi.org/10.1007/3-540-69053-0_22
+    date: 1997
+    author:
+      - fullname: "Stefan Brands"
   Brands00:
     title: "Rethinking Public Key Infrastructures and Digital Certificates: Building in Privacy"
     target: https://www.credentica.com/mit/Chapter3.pdf
     date: 2000
     author:
       - fullname: "Stefan Brands"
+  BPW12:
+    title: "How Not to Prove Yourself: Pitfalls of the Fiat-Shamir Heuristic and Applications to Helios"
+    target: https://doi.org/10.1007/978-3-642-34961-4_38
+    date: 2012
+    author:
+      - fullname: "David Bernhard"
+      - fullname: "Olivier Pereira"
+      - fullname: "Bogdan Warinschi"
+  MPT20:
+    title: "When Is a Test Not a Proof?"
+    target: https://doi.org/10.1007/978-3-030-59013-0_2
+    date: 2020
+    author:
+      - fullname: "Eleanor McMurtry"
+      - fullname: "Olivier Pereira"
+      - fullname: "Vanessa Teague"
   Maurer09:
     title: "Unifying Zero-Knowledge Proofs of Knowledge"
     target: https://doi.org/10.1007/978-3-642-02384-2_17
@@ -228,6 +256,14 @@ informative:
     author:
       - fullname: "David Pointcheval"
       - fullname: "Jacques Stern"
+  AttemaFK22:
+    title: "Fiat-Shamir Transformation of Multi-round Interactive Proofs"
+    target: https://doi.org/10.1007/978-3-031-22318-1_5
+    date: 2022
+    author:
+      - fullname: "Thomas Attema"
+      - fullname: "Serge Fehr"
+      - fullname: "Michael Klooß"
   Orru24:
     title: "Revisiting Keyed-Verification Anonymous Credentials"
     target: https://eprint.iacr.org/2024/1552
@@ -299,7 +335,7 @@ informative:
 
 --- abstract
 
-This document describes Sigma Protocols for proving knowledge of preimages of linear maps in prime-order elliptic curve groups. These are sometimes also called _Maurer Proofs_, or _proofs of knowledge of a preimage of a group homomorphism_.
+This document describes Sigma Protocols for proving knowledge of preimages of linear maps in prime-order elliptic curve groups.
 
 Examples include zero-knowledge proofs for discrete logarithm relations, ElGamal encryptions, Pedersen commitments, and range proofs.
 
@@ -309,7 +345,9 @@ Examples include zero-knowledge proofs for discrete logarithm relations, ElGamal
 
 Zero-knowledge proofs of knowledge allow a prover to convince a verifier that a statement is true, without revealing anything other than what is already revealed by the statement itself.
 
-Sigma Protocols are an essential component of a number of cryptographic constructions, such as anonymous credentials {{BBS}}, verifiable random functions {{?RFC9381}}, anonymous tokens {{?RFC9497}}, blind signatures {{BBSBlind}}, and proofs of knowledge of the opening of a Pedersen commitment {{Pedersen91}}. This document specifies a single Sigma Protocol for proving knowledge of a preimage of a linear map over a prime-order group {{Brands00}}, {{Cramer97}}, {{Maurer09}}. A *linear relation* is a system of equations among group elements that is linear in the secret scalars; affine relations with constant terms (e.g. verifiable encryption) and quadratic equations (e.g. range proofs) can also be expressed as the preimage of a linear map ({{linear-map}}).
+Sigma Protocols are an essential component of a number of cryptographic constructions, such as anonymous credentials {{BBS}}, verifiable random functions {{?RFC9381}}, anonymous tokens {{?RFC9497}}, blind signatures {{BBSBlind}}, and proofs of knowledge of the opening of a Pedersen commitment {{Pedersen91}}. This document specifies a single Sigma Protocol for proving knowledge of a preimage of a linear map over a prime-order group. A *linear relation* is a system of equations among group elements that is linear in the secret scalars; affine relations with constant terms (e.g. verifiable encryption) and quadratic equations (e.g. range proofs) can also be expressed as the preimage of a linear map ({{linear-map}}).
+
+Brands developed the linear-relation techniques specified here, via a generalization of Pedersen commitments that allows proving relations for multiple hidden attributes {{Brands93}} {{Brands97}}. Cramer formalized the interface and security properties shared by a larger family of three-message proofs {{Cramer97}}. Maurer later described a general protocol for proving knowledge of preimages of group homomorphisms that encompasses these techniques {{Maurer09}}.
 
 A Sigma Protocol is an interactive proof with the following three-message flow:
 
@@ -644,7 +682,7 @@ The same relation expressed in two different ways (for example, swapping two row
 
 # The Sigma Protocol {#sigma-protocol-group}
 
-This section specifies the proof of knowledge for the preimage of a linear map ({{linear-relations}}). These proofs are sometimes also called _Maurer proofs_ {{Maurer09}} {{Cramer97}}.
+This section specifies the proof of knowledge for the preimage of a linear map ({{linear-relations}}).
 
 ## Interface {#core-interface}
 
@@ -963,15 +1001,15 @@ A Sigma Protocol run interactively provides the guarantees of {{interactive-secu
 
 ## Interactive security properties {#interactive-security-properties}
 
-The interactive Sigma Protocol of {{sigma-protocol-group}} has special soundness {{Cramer97}} {{Maurer09}}: two accepting transcripts with the same commitment and distinct challenges yield a witness, so a prover that convinces the verifier must know a witness satisfying the proof statement. Knowledge of a witness is meaningful only when the relation is computationally hard: if witnesses are easy to find, the proof conveys nothing.
+The interactive Sigma Protocol of {{sigma-protocol-group}} has special soundness: two accepting transcripts with the same commitment and distinct challenges yield a witness, so a prover that convinces the verifier must know a witness satisfying the proof statement. Knowledge of a witness is meaningful only when the relation is computationally hard: if witnesses are easy to find, the proof conveys nothing.
 
-The interactive Sigma Protocol of {{sigma-protocol-group}} is honest-verifier zero knowledge: the prover messages do not reveal any information beyond what can be directly inferred from the statement itself, so an honest verifier gains no knowledge about the witness {{Cramer97}}.
+The interactive Sigma Protocol of {{sigma-protocol-group}} is honest-verifier zero knowledge: the prover messages do not reveal any information beyond what can be directly inferred from the statement itself, so an honest verifier gains no knowledge about the witness.
 
 Because interactive Sigma Protocols do not have transferable message authenticity, a third party (neither the prover nor the verifier) cannot be convinced that the prover made the proof. The interaction is thus not transferable as evidence to a third party {{JakobssonSI96}} {{Pass03}}.
 
 ## Fiat-Shamir transformation {#sigma-ni-security}
 
-Soundness holds only if the encoded instance contains the entire statement being proven ({{serialize-linear-relations}}). Omitting any statement element will compromise knowledge soundness of the resulting non-interactive argument {{CVE-2022-29566}}.
+The encoded instance must uniquely identify the entire statement being proven ({{serialize-linear-relations}}). Brands warned against omitting the equations from the Fiat-Shamir hash {{Brands97}}, then demonstrated an attack exploiting this omission and proved that including the equations prevents it under stated conditions {{Brands00}}. Related failures affected Helios {{BPW12}}, Civitas {{MPT20}}, and Bulletproofs (*Frozen Heart*) {{CVE-2022-29566}}.
 
 For example, consider the verifiable-decryption statement `M + E1 = x * E0`. Encoding only the image element `F = M + E1` omits `M` and `E1`. The resulting NARG string verifies unchanged for every pair `(M', E1')` with `M' + E1' = F`. An attacker can therefore reuse a proof for a different plaintext-ciphertext pair.
 
@@ -981,7 +1019,7 @@ Both encodings pass instance validation ({{instance-validation}}) but violate {{
 
 The *challenge set* `C` is the full scalar field ({{verifier}}, {{challenge-derivation}}), so `1/|C| < 2^-250` for the ciphersuites of {{ciphersuites}}. Compositions of Sigma Protocols (out of scope for this document) **MAY** restrict the challenge to a smaller `C`.
 
-Knowledge extraction in the random oracle model requires rewinding the adversary: by the Forking Lemma {{PointchevalS00}}, an adversary that outputs an accepting proof with probability `epsilon` after `q` hash queries yields a witness with probability about `epsilon^2/q`, a quadratic loss. In the algebraic group model (with a random oracle), extraction is instead straight-line (when, for each row of `M`, finding a non-trivial linear relation among its elements is computationally hard) with total extraction error on the order of `q/|C|` (Section 9 of {{Orru24}}).
+Pointcheval and Stern's Forking Lemma {{PointchevalS00}} shows how rewinding the prover can yield two accepting transcripts with the same commitment and distinct challenges. In the random oracle model, the Fiat-Shamir transformation preserves knowledge soundness for this Sigma Protocol with a loss linear in the number of oracle queries {{AttemaFK22}}. For some linear relations, Orrù proved straight-line extractability in the algebraic group model with a random oracle {{Orru24}}.
 
 ## NARG string validation {#verifier-input-validation}
 
